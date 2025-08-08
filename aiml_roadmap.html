@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI/ML Complete Beginner Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57, #ff9ff3);
+            transform: translateX(-50%);
+        }
+
+        .stage {
+            position: relative;
+            margin-bottom: 60px;
+            width: 45%;
+        }
+
+        .stage:nth-child(odd) {
+            left: 0;
+            padding-right: 40px;
+        }
+
+        .stage:nth-child(even) {
+            left: 55%;
+            padding-left: 40px;
+        }
+
+        .stage::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid;
+            z-index: 2;
+        }
+
+        .stage:nth-child(odd)::before {
+            right: -10px;
+        }
+
+        .stage:nth-child(even)::before {
+            left: -10px;
+        }
+
+        .stage:nth-child(1)::before { border-color: #ff6b6b; }
+        .stage:nth-child(2)::before { border-color: #4ecdc4; }
+        .stage:nth-child(3)::before { border-color: #45b7d1; }
+        .stage:nth-child(4)::before { border-color: #96ceb4; }
+        .stage:nth-child(5)::before { border-color: #feca57; }
+        .stage:nth-child(6)::before { border-color: #ff9ff3; }
+
+        .stage-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stage:nth-child(1) .stage-card { border-left-color: #ff6b6b; }
+        .stage:nth-child(2) .stage-card { border-left-color: #4ecdc4; }
+        .stage:nth-child(3) .stage-card { border-left-color: #45b7d1; }
+        .stage:nth-child(4) .stage-card { border-left-color: #96ceb4; }
+        .stage:nth-child(5) .stage-card { border-left-color: #feca57; }
+        .stage:nth-child(6) .stage-card { border-left-color: #ff9ff3; }
+
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stage-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stage-duration {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .stage-goal {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+            font-style: italic;
+            color: #555;
+        }
+
+        .topics-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .important-topics {
+            margin-bottom: 15px;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-item {
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .important .topic-item {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 4px solid #28a745;
+        }
+
+        .less-important .topic-item {
+            background: linear-gradient(135deg, #fff3cd, #fce3a6);
+            border-left: 4px solid #ffc107;
+        }
+
+        .project .topic-item {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-left: 4px solid #dc3545;
+        }
+
+        .emoji {
+            font-size: 1.2rem;
+        }
+
+        .resources {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .resources h4 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .resource-item {
+            display: block;
+            padding: 8px 0;
+            color: #0066cc;
+            text-decoration: none;
+            border-bottom: 1px solid #e9ecef;
+            transition: color 0.3s ease;
+        }
+
+        .resource-item:hover {
+            color: #0052a3;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .free {
+            background: linear-gradient(135deg, #d1ecf1, #b8daff);
+            color: #0c5460;
+        }
+
+        .paid {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            color: #e17055;
+        }
+
+        .recommended-order {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .recommended-order h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .order-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: #ffeaa7;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .stage {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 50px !important;
+                padding-right: 0 !important;
+            }
+
+            .stage::before {
+                left: 10px !important;
+                right: auto !important;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .order-flow {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header pulse">
+            <h1>🤖 AI/ML Complete Beginner Roadmap</h1>
+            <p>Your comprehensive guide to mastering Artificial Intelligence and Machine Learning</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Stage 1: Python Foundations -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">🐍 Stage 1: Python Foundations</div>
+                        <div class="stage-duration">1–1.5 months</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Goal:</strong> Get comfortable with Python and data handling — your base for ML/DL.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="important-topics">
+                            <div class="section-title important">
+                                <span class="emoji">✅</span> Important Topics
+                            </div>
+                            <ul class="topic-list important">
+                                <li class="topic-item">Python syntax basics (variables, data types, operators)</li>
+                                <li class="topic-item">Control flow (if-else, loops)</li>
+                                <li class="topic-item">Functions (parameters, return values, scope)</li>
+                                <li class="topic-item">Lists, tuples, sets, dictionaries</li>
+                                <li class="topic-item">String operations</li>
+                                <li class="topic-item">File handling (read/write)</li>
+                                <li class="topic-item">Error handling (try-except)</li>
+                                <li class="topic-item">Modules & packages</li>
+                                <li class="topic-item">Basics of Object-Oriented Programming (OOP: class, object, inheritance, polymorphism)</li>
+                            </ul>
+                        </div>
+
+                        <div class="less-important-topics">
+                            <div class="section-title less-important">
+                                <span class="emoji">⚪</span> Less Important
+                            </div>
+                            <ul class="topic-list less-important">
+                                <li class="topic-item">List comprehensions (optional at start, but useful later)</li>
+                                <li class="topic-item">Decorators</li>
+                                <li class="topic-item">Generators</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>📚 Free / Affordable Resources</h4>
+                        <span class="resource-item free">🆓 Python for Everybody – Dr. Charles Severance (Coursera, free audit)</span>
+                        <span class="resource-item free">🆓 W3Schools Python Tutorial</span>
+                        <span class="resource-item paid">₹500 "Python Programming Masterclass" by Tim Buchalka on Udemy (often ₹499 during sales)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2: Math for ML -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">📊 Stage 2: Math for Machine Learning</div>
+                        <div class="stage-duration">1 month</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Note:</strong> ML = Math + Programming. Don't skip math — but focus on ML-relevant parts. Run parallel while learning Python.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="important-topics">
+                            <div class="section-title important">
+                                <span class="emoji">✅</span> Important Topics
+                            </div>
+                            <ul class="topic-list important">
+                                <li class="topic-item">Linear Algebra – Vectors, matrices, matrix multiplication, dot product, transpose, inverse</li>
+                                <li class="topic-item">Probability & Statistics – Mean, median, variance, standard deviation, probability basics, normal distribution, conditional probability</li>
+                                <li class="topic-item">Calculus (for ML) – Derivatives, partial derivatives, gradient</li>
+                                <li class="topic-item">Logarithms & Exponentials – log rules, natural log</li>
+                            </ul>
+                        </div>
+
+                        <div class="less-important-topics">
+                            <div class="section-title less-important">
+                                <span class="emoji">⚪</span> Less Important
+                            </div>
+                            <ul class="topic-list less-important">
+                                <li class="topic-item">Eigenvalues & eigenvectors (needed only in advanced ML/PCA)</li>
+                                <li class="topic-item">Integration (rare in ML basics)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>📚 Free / Affordable Resources</h4>
+                        <span class="resource-item free">🆓 Khan Academy – Linear Algebra, Statistics, Calculus</span>
+                        <span class="resource-item free">🆓 Essence of Linear Algebra – 3Blue1Brown YouTube</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3: Data Handling -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">📈 Stage 3: Data Handling & Visualization</div>
+                        <div class="stage-duration">1 month</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Remember:</strong> ML is useless without data wrangling.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="important-topics">
+                            <div class="section-title important">
+                                <span class="emoji">✅</span> Important Topics
+                            </div>
+                            <ul class="topic-list important">
+                                <li class="topic-item">NumPy – arrays, indexing, slicing, broadcasting, vectorized operations</li>
+                                <li class="topic-item">Pandas – DataFrames, Series, reading CSV, filtering, grouping, missing data handling</li>
+                                <li class="topic-item">Matplotlib / Seaborn – line, bar, scatter, hist, heatmaps</li>
+                                <li class="topic-item">Data cleaning – removing duplicates, handling NaN, encoding categorical variables</li>
+                            </ul>
+                        </div>
+
+                        <div class="less-important-topics">
+                            <div class="section-title less-important">
+                                <span class="emoji">⚪</span> Less Important
+                            </div>
+                            <ul class="topic-list less-important">
+                                <li class="topic-item">Advanced Seaborn customizations</li>
+                                <li class="topic-item">Plotly/Altair (interactive plots – nice to have)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>📚 Free / Affordable Resources</h4>
+                        <span class="resource-item free">🆓 Kaggle Python & Pandas Courses</span>
+                        <span class="resource-item free">🆓 Data Analysis with Python – FreeCodeCamp</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4: Core ML -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">🧠 Stage 4: Core Machine Learning</div>
+                        <div class="stage-duration">2–3 months</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Goal:</strong> Learn ML algorithms, when to use them, and how to implement.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="important-topics">
+                            <div class="section-title important">
+                                <span class="emoji">✅</span> Important Topics
+                            </div>
+                            <ul class="topic-list important">
+                                <li class="topic-item">ML basics – supervised vs unsupervised</li>
+                                <li class="topic-item">Train/test split, cross-validation</li>
+                                <li class="topic-item">Evaluation metrics – accuracy, precision, recall, F1, ROC-AUC</li>
+                                <li class="topic-item">Linear Regression, Logistic Regression</li>
+                                <li class="topic-item">Decision Trees, Random Forests, Gradient Boosting (XGBoost/LightGBM basics)</li>
+                                <li class="topic-item">KNN, SVM</li>
+                                <li class="topic-item">Clustering – K-Means, Hierarchical Clustering</li>
+                                <li class="topic-item">Dimensionality Reduction – PCA</li>
+                                <li class="topic-item">Feature scaling (standardization, normalization)</li>
+                                <li class="topic-item">Overfitting/Underfitting & Regularization (L1/L2)</li>
+                            </ul>
+                        </div>
+
+                        <div class="less-important-topics">
+                            <div class="section-title less-important">
+                                <span class="emoji">⚪</span> Less Important
+                            </div>
+                            <ul class="topic-list less-important">
+                                <li class="topic-item">Naive Bayes (useful for text classification, but not always essential)</li>
+                                <li class="topic-item">Advanced ensemble methods beyond basics (Stacking, Blending)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>📚 Free / Affordable Resources</h4>
+                        <span class="resource-item free">🆓 Andrew Ng's Machine Learning (Coursera, free audit) (classic, slightly MATLAB but concepts are gold)</span>
+                        <span class="resource-item free">🆓 Machine Learning with Python – FreeCodeCamp</span>
+                        <span class="resource-item free">🆓 Kaggle Intro to Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 5: Deep Learning -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">🔥 Stage 5: Deep Learning & Neural Networks</div>
+                        <div class="stage-duration">2–3 months</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Power Up:</strong> This is where ML gets powerful — used in AI like vision, NLP, etc.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="important-topics">
+                            <div class="section-title important">
+                                <span class="emoji">✅</span> Important Topics
+                            </div>
+                            <ul class="topic-list important">
+                                <li class="topic-item">Neural Networks basics – perceptron, activation functions (ReLU, sigmoid, tanh)</li>
+                                <li class="topic-item">Forward & backward propagation</li>
+                                <li class="topic-item">Loss functions (MSE, cross-entropy)</li>
+                                <li class="topic-item">Optimizers (SGD, Adam)</li>
+                                <li class="topic-item">Regularization in DL – dropout, batch normalization</li>
+                                <li class="topic-item">TensorFlow/Keras or PyTorch – building simple models</li>
+                                <li class="topic-item">Convolutional Neural Networks (CNNs) – image processing</li>
+                                <li class="topic-item">Recurrent Neural Networks (RNNs), LSTM, GRU – sequence data</li>
+                                <li class="topic-item">Transfer Learning</li>
+                            </ul>
+                        </div>
+
+                        <div class="less-important-topics">
+                            <div class="section-title less-important">
+                                <span class="emoji">⚪</span> Less Important
+                            </div>
+                            <ul class="topic-list less-important">
+                                <li class="topic-item">GANs (generative models – useful later)</li>
+                                <li class="topic-item">Transformers (learn after mastering basics)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>📚 Free / Affordable Resources</h4>
+                        <span class="resource-item free">🆓 Deep Learning Specialization – Andrew Ng (Coursera, free audit)</span>
+                        <span class="resource-item free">🆓 PyTorch Tutorial – Official</span>
+                        <span class="resource-item paid">₹499 Deep Learning with PyTorch (Udemy, on sale)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 6: Projects -->
+            <div class="stage">
+                <div class="stage-card">
+                    <div class="stage-header">
+                        <div class="stage-title">🚀 Stage 6: Projects & Practice</div>
+                        <div class="stage-duration">Ongoing</div>
+                    </div>
+                    <div class="stage-goal">
+                        <strong>Build:</strong> Build a portfolio while learning.
+                    </div>
+                    
+                    <div class="topics-section">
+                        <div class="project-topics">
+                            <div class="section-title">
+                                <span class="emoji">💡</span> Project Ideas
+                            </div>
+                            <ul class="topic-list project">
+                                <li class="topic-item">Predict house prices (Regression)</li>
+                                <li class="topic-item">Spam email classifier (NLP + Naive Bayes/Logistic Regression)</li>
+                                <li class="topic-item">Handwritten digit recognizer (MNIST + CNN)</li>
+                                <li class="topic-item">Movie review sentiment analysis (RNN/LSTM)</li>
+                                <li class="topic-item">Image classifier for dogs vs cats (Transfer Learning)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="resources">
+                        <h4>🛠️ Free Practice Platforms</h4>
+                        <span class="resource-item free">🆓 Kaggle – Datasets & competitions</span>
+                        <span class="resource-item free">🆓 Google Colab – Free cloud notebook for Python/ML/DL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recommended-order">
+            <h2>✅ Recommended Learning Order</h2>
+            <div class="order-flow">
+                <span>1. Python</span>
+                <span class="arrow">→</span>
+                <span>2. Math</span>
+                <span class="arrow">→</span>
+                <span>3. Data Handling</span>
+                <span class="arrow">→</span>
+                <span>4. ML</span>
+                <span class="arrow">→</span>
+                <span>5. DL</span>
+                <span class="arrow">→</span>
+                <span>6. Projects</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const stages = document.querySelectorAll('.stage');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            stages.forEach((stage, index) => {
+                stage.style.opacity = '0';
+                stage.style.transform = 'translateY(50px)';
+                stage.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(stage);
+            });
+        });
+    </script>
+</body>
+</html>
